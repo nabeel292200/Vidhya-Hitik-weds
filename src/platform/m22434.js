@@ -17,6 +17,7 @@ let d = '4e7b2c91-6d3a-4f85-9b1e-2a8c5d7f0e63',
   p = {
     envelope: `${h}/envelope.webp`,
     card: `${h}/card.webp`,
+    couple: `${h}/couple.webp`,
     foil: `${h}/foil.webp`,
     floral: `${h}/floral.webp`,
     landscape: `${h}/landscape.webp`,
@@ -2155,7 +2156,7 @@ export default function () {
         let a = document.body.scrollTop || document.documentElement.scrollTop || window.scrollY
         !e &&
           a < 40 &&
-          document.getElementById('aa-date')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          document.getElementById('aa-photo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 8500)
       return () => {
         ;(clearTimeout(r), i.forEach((a) => window.removeEventListener(a, t, { capture: !0 })))
@@ -2224,6 +2225,49 @@ export default function () {
                     style: { marginTop: w(0.8) },
                     children: 'Wedding',
                   }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-photo',
+              art: p.floral,
+              label: 'Vidhya and Hitik',
+              children: (0, n.jsxs)(J, {
+                top: 16,
+                bottom: 16,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 2.7, track: 0.46, color: x, delay: 0.1, children: 'Two hearts · One story' }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.4, gap: 2.6 }),
+                  (0, n.jsx)('div', {
+                    className: 'aa-r',
+                    style: {
+                      ...$(0.6),
+                      width: w(82),
+                      padding: w(1.6),
+                      background: 'rgba(255,252,255,.75)',
+                      border: '1px solid rgba(160,124,69,.6)',
+                      borderRadius: w(2.4),
+                      boxShadow: '0 14px 34px rgba(70,40,100,.22)',
+                    },
+                    children: (0, n.jsx)('img', {
+                      src: p.couple,
+                      alt: 'Vidhya and Hitik',
+                      draggable: !1,
+                      loading: 'eager',
+                      decoding: 'async',
+                      style: {
+                        display: 'block',
+                        width: '100%',
+                        aspectRatio: '916 / 598',
+                        objectFit: 'cover',
+                        borderRadius: w(1.4),
+                        border: '1px solid rgba(160,124,69,.35)',
+                      },
+                    }),
+                  }),
+                  (0, n.jsx)(ah, { delay: 1.4 }),
+                  (0, n.jsx)(X, { size: 10, delay: 2, children: 'Vidhya & Hitik' }),
                 ],
               }),
             }),
