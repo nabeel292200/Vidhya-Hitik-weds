@@ -16,10 +16,9 @@ let d = '4e7b2c91-6d3a-4f85-9b1e-2a8c5d7f0e63',
   h = '/images/vidhya-hitik',
   p = {
     envelope: `${h}/envelope.webp`,
-    cross: `${h}/cross.webp`,
+    card: `${h}/card.webp`,
     foil: `${h}/foil.webp`,
     floral: `${h}/floral.webp`,
-    church: `${h}/church.webp`,
     landscape: `${h}/landscape.webp`,
   },
   f = '2027-01-20T19:00:00+05:30',
@@ -34,12 +33,13 @@ let d = '4e7b2c91-6d3a-4f85-9b1e-2a8c5d7f0e63',
       'The wedding of Vidhya Shamji Waghela & Hitik Vishram Rathod. Reception at 10:00 PM at the same venue.',
     uid: `${d}-main@zetron.tech`,
   },
-  u = '#4a3a2e',
-  y = '#6b5646',
-  x = '#7d5f2e',
+  u = '#3d2950',
+  y = '#5e4a72',
+  x = '#6b3f94',
   b = '#a07c45',
-  v = '#efe4d6',
+  v = '#efe6f1',
   j = "'Cormorant Garamond', Georgia, serif",
+  GF = "'Noto Serif Devanagari','Nirmala UI','Kohinoor Devanagari',serif",
   k = "'Pinyon Script', 'Cormorant Garamond', cursive",
   w = (a) => `calc(var(--u) * ${a})`,
   $ = (a) => ({ '--d': `${a}s` })
@@ -120,7 +120,7 @@ let N = (a) => Math.round(100 * a) / 100,
       tone: e % I.length,
     }))),
   L = `
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+Devanagari:wght@500;600&display=swap');
 .aa-root,.aa-cover{--u:min(1vw,.4618vh)}
 @supports (height:1svh){.aa-root,.aa-cover{--u:min(1vw,.4618svh)}}
 .aa-root{background:${v};color:${u};overflow-x:hidden;-webkit-tap-highlight-color:transparent}
@@ -136,7 +136,24 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-kb{position:absolute;inset:0;animation:aa-breathe 26s ease-in-out infinite alternate;transform-origin:50% 50%}
 .aa-page:not(.aa-in) .aa-kb{animation-play-state:paused}
 .aa-img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
-.aa-fx{transform:scaleX(-1)}.aa-fy{transform:scaleY(-1)}.aa-fxy{transform:scale(-1,-1)}
+.aa-kb::after,.aa-env::after{content:'';position:absolute;inset:0;pointer-events:none;background:#9a74c8;mix-blend-mode:color;opacity:.46}
+.aa-env::after{z-index:7}
+.aa-bg::after{content:'';position:absolute;inset:0;background:#9a74c8;mix-blend-mode:color;opacity:.46}
+.aa-haldi .aa-kb::after,.aa-haldi .aa-bg::after{display:none}
+.aa-fx{transform:scaleX(-1)}
+/* Haldi theme — turmeric wash, marigold garland, falling marigold petals */
+.aa-turmeric{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,79,.42),rgba(255,176,32,.26) 60%,rgba(240,140,20,.3));mix-blend-mode:multiply}
+.aa-toran{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.aa-toran .aa-sw{transform-origin:50% 0;animation:aa-swing 3.6s ease-in-out infinite alternate}
+@keyframes aa-swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.aa-mp{position:absolute;top:-4%;border-radius:50% 50% 50% 0;animation:aa-mfall var(--t) linear var(--dl) infinite;opacity:.9}
+@keyframes aa-mfall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),104vh,0) rotate(var(--rz))}}
+/* Sangeet theme — notes drifting up */
+.aa-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aa-note{position:absolute;bottom:-6%;font-family:serif;animation:aa-noteup var(--t) ease-in var(--dl) infinite;opacity:0}
+@keyframes aa-noteup{0%{opacity:0;transform:translate(0,0) rotate(-10deg)}12%{opacity:.85}80%{opacity:.6}100%{opacity:0;transform:translate(var(--dx),-92vh) rotate(14deg)}}
+.aa-page:not(.aa-in) .aa-mp,.aa-page:not(.aa-in) .aa-note,.aa-page:not(.aa-in) .aa-sw{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.aa-mp,.aa-note,.aa-sw{animation:none!important}.aa-note{display:none}}.aa-fy{transform:scaleY(-1)}.aa-fxy{transform:scale(-1,-1)}
 .aa-copy{position:absolute;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .aa-wash::before{content:'';position:absolute;inset:-5% -9%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(248,241,231,.86),rgba(248,241,231,.6) 62%,rgba(248,241,231,0))}
 
@@ -169,7 +186,7 @@ let N = (a) => Math.round(100 * a) / 100,
 @keyframes aa-halo{0%,100%{opacity:.35}50%{opacity:.85}}
 @keyframes aa-spark{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.9;transform:scale(.8) rotate(60deg)}}
 
-/* Birds over the church */
+/* Birds */
 .aa-birdtrack{position:absolute;left:0;top:60%;width:100%;height:8%;animation:aa-fly 24s linear infinite;pointer-events:none}
 .aa-bird{position:absolute}
 .aa-bird svg{display:block;animation:aa-flap .42s ease-in-out infinite alternate;transform-origin:50% 60%}
@@ -191,7 +208,7 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-cover .aa-bg{transition:opacity .9s ease}
 .aa-cover.aa-zoom .aa-bg{opacity:0}
 .aa-env{position:absolute;inset:0;perspective:1600px;animation:aa-settle 1.4s cubic-bezier(.2,.7,.2,1) both}
-.aa-interior{position:absolute;inset:0;background:linear-gradient(180deg,#dac7ad 0%,#e5d5bf 40%,#eee2d1 100%)}
+.aa-interior{position:absolute;inset:0;background:linear-gradient(180deg,#cdbbdc 0%,#dccfe6 40%,#ebe3f0 100%)}
 .aa-card{position:absolute;inset:0;z-index:2;transform-origin:50% 0;transform:translateY(53%) scale(.84);transition:transform 1.35s cubic-bezier(.22,1,.36,1)}
 .aa-card img{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:6px;box-shadow:0 -8px 28px rgba(90,64,40,.28),0 0 0 1px rgba(176,141,87,.4);transition:border-radius .9s,box-shadow .9s}
 .aa-rise .aa-card{transform:translateY(7%) scale(.84)}
@@ -203,7 +220,7 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-flap{position:absolute;inset:0;z-index:5;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.5,0,.3,1)}
 .aa-open .aa-flap{transform:rotateX(-172deg)}
 .aa-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.aa-face-back{transform:rotateX(180deg);background:linear-gradient(0deg,#e9dac6,#d8c4a8)}
+.aa-face-back{transform:rotateX(180deg);background:linear-gradient(0deg,#e6dcee,#d3c2e0)}
 .aa-lid-copy{position:absolute;left:50%;top:16.6%;transform:translateX(-50%);width:70%;text-align:center;transition:opacity .3s ease}
 .aa-break .aa-lid-copy{opacity:0}
 .aa-pocket-copy{position:absolute;left:50%;top:54.4%;transform:translateX(-50%);width:62%;z-index:4;text-align:center;pointer-events:none}
@@ -276,21 +293,21 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-input::placeholder{color:rgba(107,86,70,.55);font-style:italic;font-weight:400}
 .aa-input:focus{border-bottom-color:${x}}
 .aa-choice{flex:1;padding:${w(2.2)} 0;border:1px solid rgba(160,124,69,.7);border-radius:999px;background:rgba(250,244,235,.6);font-family:${j};font-weight:500;font-size:${w(2.9)};letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:${u};cursor:pointer;transition:all .3s cubic-bezier(.3,1.4,.5,1)}
-.aa-choice.on{background:linear-gradient(135deg,#8d6b35,#b8935a);color:#fff9ee;border-color:transparent;transform:scale(1.04);box-shadow:0 6px 16px rgba(120,90,50,.28)}
+.aa-choice.on{background:linear-gradient(135deg,#5b3482,#8d62b8);color:#fff9ee;border-color:transparent;transform:scale(1.04);box-shadow:0 6px 16px rgba(120,90,50,.28)}
 .aa-step{width:${w(9)};height:${w(9)};border-radius:50%;border:1px solid rgba(160,124,69,.7);background:rgba(250,244,235,.6);color:${x};font-family:${j};font-size:${w(5)};line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
 .aa-step:active{transform:scale(.9)}
 .aa-step:disabled{opacity:.35;cursor:default}
 .aa-grow{animation:aa-grow .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes aa-grow{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.aa-send{background:linear-gradient(135deg,#8d6b35,#b8935a);color:#fff9ee;border-color:transparent;box-shadow:0 8px 20px rgba(120,90,50,.26)}
-.aa-send:hover{background:linear-gradient(135deg,#7d5f2e,#a8834a)}
+.aa-send{background:linear-gradient(135deg,#5b3482,#8d62b8);color:#fff9ee;border-color:transparent;box-shadow:0 8px 20px rgba(120,90,50,.26)}
+.aa-send:hover{background:linear-gradient(135deg,#4e2b72,#7c52a8)}
 .aa-send:disabled{opacity:.7;cursor:progress}
 .aa-burst{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none}
 .aa-burst span{position:absolute;width:${w(3)};height:${w(4.2)};animation:aa-burst 1.6s cubic-bezier(.15,.7,.3,1) var(--dl) forwards;opacity:0}
 @keyframes aa-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rz))}}
 
-.aa-foot{background:#f4ebdf;text-align:center;padding:30px 20px calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(160,124,69,.25)}
-.aa-foot a{color:${x};text-decoration:none;border-bottom:1px solid rgba(125,95,46,.35)}
+.aa-foot{background:#f1e9f4;text-align:center;padding:30px 20px calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(160,124,69,.25)}
+.aa-foot a{color:${x};text-decoration:none;border-bottom:1px solid rgba(107,63,148,.35)}
 
 @media (prefers-reduced-motion:reduce){
   .aa-r,.aa-w,.aa-l,.aa-p,.aa-ch,.aa-cin{opacity:1!important;animation:none!important;clip-path:none!important}
@@ -555,11 +572,11 @@ function _() {
     ),
   })
 }
-function q({ id: a, art: e, flip: t, overlays: i, label: r, eager: s, children: o }) {
+function q({ id: a, art: e, flip: t, overlays: i, label: r, eager: s, theme: th, children: o }) {
   return (0, n.jsxs)('section', {
     id: a,
     'data-aa-page': '',
-    className: 'aa-page',
+    className: `aa-page${th ? ` aa-${th}` : ''}`,
     'aria-label': r,
     style: { '--bg': `url('${e}')` },
     children: [
@@ -601,23 +618,48 @@ function J({ top: a, bottom: e, w: t = 84, wash: i, start: r, children: s }) {
   })
 }
 function Q() {
-  let a = `url('${h}/cross-mask.png')`
   return (0, n.jsxs)(n.Fragment, {
     children: [
       (0, n.jsx)('div', {
         className: 'aa-halo',
-        style: { left: '32%', top: '1%', width: '36%', height: '23%' },
+        style: { left: '28%', top: '3%', width: '44%', height: '19%' },
       }),
-      (0, n.jsx)('div', {
-        className: 'aa-glint',
+      (0, n.jsx)('p', {
+        className: 'aa-foiltext',
+        lang: 'sa',
         style: {
-          left: '42.45%',
-          top: '3.95%',
-          width: '15%',
-          height: '16.03%',
-          WebkitMaskImage: a,
-          maskImage: a,
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: '6%',
+          zIndex: 1,
+          textAlign: 'center',
+          fontFamily: GF,
+          fontSize: w(13),
+          lineHeight: 1.1,
+          margin: 0,
+          fontWeight: 600,
         },
+        children: 'ॐ',
+      }),
+      (0, n.jsx)('p', {
+        className: 'aa-foiltext',
+        lang: 'sa',
+        style: {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: '23.4%',
+          zIndex: 1,
+          textAlign: 'center',
+          fontFamily: GF,
+          fontSize: w(4.6),
+          lineHeight: 1.4,
+          margin: 0,
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+        },
+        children: '॥ श्री गणेशाय नमः ॥',
       }),
     ],
   })
@@ -878,7 +920,7 @@ function ai({ onBegin: a, onDone: e }) {
             (0, n.jsx)('div', {
               className: 'aa-card',
               'aria-hidden': !0,
-              children: (0, n.jsx)('img', { src: p.cross, alt: '', draggable: !1 }),
+              children: (0, n.jsx)('img', { src: p.card, alt: '', draggable: !1 }),
             }),
             (0, n.jsx)('div', {
               className: 'aa-pocket',
@@ -920,11 +962,6 @@ function ai({ onBegin: a, onDone: e }) {
                   className: 'aa-cin',
                   style: $(1.35),
                   children: (0, n.jsx)(G, { w: 15, gap: 2.2, animate: !1 }),
-                }),
-                (0, n.jsx)('p', {
-                  className: 'aa-cin',
-                  style: { ...$(1.55), ...d(2.9, 0.34, y) },
-                  children: '20 January 2027',
                 }),
                 (0, n.jsx)('div', {
                   className: 'aa-tap',
@@ -1832,15 +1869,20 @@ function af({ delay: a }) {
         children: [
           e(!1),
           e(!0),
-          (0, n.jsx)('path', {
-            className: 'aa-path',
-            pathLength: 1,
-            style: $(a + 1.2),
-            d: 'M60 1V19M54.5 6.5H65.5',
-            fill: 'none',
-            stroke: b,
-            strokeWidth: '1.1',
-            strokeLinecap: 'round',
+          (0, n.jsx)('g', {
+            transform: 'translate(60 10)',
+            children: (0, n.jsx)('g', {
+              className: 'aa-leaf',
+              style: $(a + 1.2),
+              children: (0, n.jsx)('text', {
+                textAnchor: 'middle',
+                dominantBaseline: 'central',
+                fontSize: '15',
+                fill: b,
+                style: { fontFamily: GF },
+                children: 'ॐ',
+              }),
+            }),
           }),
         ],
       }),
@@ -1871,35 +1913,192 @@ function af({ delay: a }) {
     ],
   })
 }
-// Additional functions — rendered with the original second-event page layout.
+function mf({ x: a, y: e, r: t = 5 }) {
+  return (0, n.jsxs)('g', {
+    transform: `translate(${a} ${e})`,
+    children: [
+      (0, n.jsx)('circle', { r: t, fill: '#f08a12' }),
+      (0, n.jsx)('circle', { r: t, fill: 'none', stroke: '#ffb627', strokeWidth: t * 0.5, strokeDasharray: `${t * 0.45} ${t * 0.3}` }),
+      (0, n.jsx)('circle', { r: t * 0.62, fill: '#ffc43d' }),
+      (0, n.jsx)('circle', { r: t * 0.25, fill: '#d9640b' }),
+    ],
+  })
+}
+let mz = (() => {
+  let a = z(41)
+  return Array.from({ length: 14 }, () => ({
+    left: Math.round(100 * a()),
+    size: Math.round(7 + 7 * a()),
+    t: N(8 + 7 * a()),
+    dl: N(-(14 * a())),
+    dx: Math.round((a() - 0.5) * 90),
+    rz: Math.round(200 + 300 * a()),
+    c: ['#ffb627', '#f08a12', '#ffd23f', '#e8730c'][Math.floor(4 * a())],
+  }))
+})()
+function hz() {
+  // Scalloped marigold toran across the top plus hanging strings
+  let sc = [],
+    hang = []
+  for (let i = 0; i < 4; i++) {
+    let x0 = 25 * i
+    for (let k = 1; k < 8; k++) {
+      let t = k / 8
+      sc.push({ x: x0 + 25 * t, y: 2 + 16 * Math.sin(Math.PI * t) })
+    }
+  }
+  ;[0, 25, 50, 75, 100].forEach((x, i) => {
+    let len = [6, 4, 5, 4, 6][i]
+    for (let k = 0; k < len; k++) hang.push({ x, y: 3 + 5.2 * k, i })
+  })
+  return (0, n.jsxs)(n.Fragment, {
+    children: [
+      (0, n.jsx)('div', { className: 'aa-turmeric' }),
+      (0, n.jsxs)('svg', {
+        className: 'aa-toran',
+        viewBox: '0 0 100 44',
+        'aria-hidden': !0,
+        children: [
+          (0, n.jsx)('path', {
+            d: 'M0 2Q12.5 34 25 2Q37.5 34 50 2Q62.5 34 75 2Q87.5 34 100 2',
+            stroke: '#7a5a1e',
+            strokeWidth: '.3',
+            fill: 'none',
+          }),
+          sc.map((a, e) =>
+            (0, n.jsxs)(
+              'g',
+              {
+                children: [
+                  e % 3 == 1 &&
+                    (0, n.jsx)('ellipse', {
+                      cx: a.x,
+                      cy: a.y + 2.6,
+                      rx: '.9',
+                      ry: '2.2',
+                      fill: '#5f8a3a',
+                    }),
+                  (0, n.jsx)(mf, { x: a.x, y: a.y, r: 1.9 }),
+                ],
+              },
+              e,
+            ),
+          ),
+          [0, 25, 50, 75, 100].map((x, i) =>
+            (0, n.jsx)(
+              'g',
+              {
+                className: 'aa-sw',
+                style: { animationDelay: `${-0.7 * i}s`, transformBox: 'view-box', transformOrigin: `${x}px 0px` },
+                children: hang
+                  .filter((a) => a.i === i)
+                  .map((a, e) => (0, n.jsx)(mf, { x: a.x, y: a.y, r: 2.2 }, e)),
+              },
+              x,
+            ),
+          ),
+        ],
+      }),
+      mz.map((a, e) =>
+        (0, n.jsx)(
+          'i',
+          {
+            className: 'aa-mp',
+            style: {
+              left: `${a.left}%`,
+              width: a.size,
+              height: a.size,
+              background: a.c,
+              '--t': `${a.t}s`,
+              '--dl': `${a.dl}s`,
+              '--dx': `${a.dx}px`,
+              '--rz': `${a.rz}deg`,
+            },
+          },
+          e,
+        ),
+      ),
+      (0, n.jsx)(ae, {}),
+    ],
+  })
+}
+let nz = (() => {
+  let a = z(57)
+  return Array.from({ length: 12 }, (e, t) => ({
+    left: Math.round(4 + 92 * a()),
+    size: N(3.4 + 3.6 * a()),
+    t: N(7 + 6 * a()),
+    dl: N(-(12 * a())),
+    dx: Math.round((a() - 0.5) * 70),
+    g: ['♪', '♫', '♩', '♬'][t % 4],
+    c: t % 3 ? '#7b4bab' : '#b08a4a',
+  }))
+})()
+function sz() {
+  return (0, n.jsxs)(n.Fragment, {
+    children: [
+      (0, n.jsx)('div', {
+        className: 'aa-notes',
+        children: nz.map((a, e) =>
+          (0, n.jsx)(
+            'span',
+            {
+              className: 'aa-note',
+              style: {
+                left: `${a.left}%`,
+                fontSize: w(a.size),
+                color: a.c,
+                '--t': `${a.t}s`,
+                '--dl': `${a.dl}s`,
+                '--dx': `${a.dx}px`,
+              },
+              children: a.g,
+            },
+            e,
+          ),
+        ),
+      }),
+      (0, n.jsx)(ae, {}),
+    ],
+  })
+}
+// Functions — each rendered with the original second-event page layout.
 let am = [
   {
     id: 'aa-haldi',
+    theme: 'haldi',
+    overlays: hz,
     label: 'Haldi',
-    intro: 'Haldi ceremony will be held at',
-    venue: ['Mahalaxmi', 'Racecourse'],
+    title: ['Haldi'],
+    titleSize: 15,
+    venue: 'Mahalaxmi Racecourse',
     address: 'Gate No. 4, Opposite, 400034',
     day: 'Monday',
     date: 18,
-    time: '11:00 AM',
+    time: ['at 11:00 AM'],
     map: 'Mahalaxmi Racecourse Gate No. 4, Mumbai 400034',
   },
   {
     id: 'aa-sangeet',
+    theme: 'sangeet',
+    overlays: sz,
     label: 'Sangeet',
-    intro: 'Sangeet will be held at',
-    venue: ['Mahalaxmi', 'Racecourse'],
+    title: ['Sangeet'],
+    titleSize: 13,
+    venue: 'Mahalaxmi Racecourse',
     address: 'Gate No. 4, Opposite, 400034',
     day: 'Tuesday',
     date: 19,
-    time: '7:00 PM',
+    time: ['at 7:00 PM'],
     map: 'Mahalaxmi Racecourse Gate No. 4, Mumbai 400034',
   },
   {
     id: 'aa-reception',
-    label: 'Reception',
-    intro: 'Reception will be held at',
-    venue: ['Sir Elly', 'Kadoorie Hall'],
+    overlays: ae,
+    label: 'Wedding and reception',
+    title: ['Wedding &', 'Reception'],
+    titleSize: 8.6,
+    venue: 'Sir Elly Kadoorie Hall',
     address: [
       'Shivdas Chapsi Road,',
       (0, n.jsx)('br', {}, 'b1'),
@@ -1909,8 +2108,8 @@ let am = [
     ],
     day: 'Wednesday',
     date: 20,
-    time: '10:00 PM',
-    map: null,
+    time: ['Wedding at 7:00 PM', 'Reception at 10:00 PM'],
+    map: 'Sir Elly Kadoorie Hall, Shivdas Chapsi Road, Mazgaon, Mumbai 400010',
   },
 ]
 export const WEDDING_ID = d
@@ -1979,13 +2178,13 @@ export default function () {
           children: [
             (0, n.jsx)(q, {
               id: 'aa-reveal',
-              art: p.cross,
+              art: p.card,
               overlays: (0, n.jsx)(Q, {}),
               label: 'The invitation',
               eager: !0,
               children: (0, n.jsxs)(J, {
-                top: 24,
-                bottom: 22.5,
+                top: 28,
+                bottom: 18.5,
                 children: [
                   (0, n.jsx)(Y, { text: '“Two hearts, one promise,', delay: 0.2 }),
                   (0, n.jsx)(Y, { text: 'one beautiful journey.”', delay: 0.9 }),
@@ -2084,14 +2283,15 @@ export default function () {
             }),
             (0, n.jsx)(q, {
               id: 'aa-venue',
-              art: p.church,
-              overlays: (0, n.jsx)(aa, {}),
-              label: 'Venue',
+              art: p.landscape,
+              overlays: (0, n.jsx)(ae, {}),
+              label: 'Wedding and reception venue',
               children: (0, n.jsxs)(J, {
-                top: 12.5,
-                bottom: 31,
+                top: 10,
+                bottom: 40,
+                wash: !0,
                 children: [
-                  (0, n.jsx)(B, { size: 3, track: 0.52, color: x, delay: 0.1, children: 'Venue' }),
+                  (0, n.jsx)(B, { size: 3, track: 0.42, color: x, delay: 0.1, children: 'Wedding & Reception' }),
                   (0, n.jsx)(G, { w: 14, delay: 0.35, gap: 2.4 }),
                   (0, n.jsx)('div', {
                     className: 'aa-p',
@@ -2123,15 +2323,16 @@ export default function () {
                     target: '_blank',
                     rel: 'noopener noreferrer',
                     className: 'aa-pill aa-r',
-                    style: { ...$(2.4), marginTop: w(4.6) },
+                    style: { ...$(2.4), marginTop: w(3.6) },
                     children: [(0, n.jsx)(V, { size: w(3.6) }), 'View on map'],
                   }),
                   (0, n.jsx)(X, {
-                    size: 8.6,
+                    size: 7.2,
                     delay: 3,
-                    style: { marginTop: w(4.6) },
-                    children: 'Reception at 10 PM',
+                    style: { marginTop: w(3.4) },
+                    children: 'Wedding at 7 PM',
                   }),
+                  (0, n.jsx)(X, { size: 7.2, delay: 3.5, children: 'Reception at 10 PM' }),
                 ],
               }),
             }),
@@ -2215,36 +2416,42 @@ export default function () {
                 {
                   id: ev.id,
                   art: p.landscape,
-                  overlays: (0, n.jsx)(ae, {}),
+                  theme: ev.theme,
+                  overlays: (0, n.jsx)(ev.overlays, {}),
                   label: ev.label,
                   children: (0, n.jsxs)(J, {
-                    top: 17,
-                    bottom: 45,
+                    top: ev.theme === 'haldi' ? 15 : 12,
+                    bottom: 41,
                     wash: !0,
                     children: [
                       (0, n.jsx)(B, {
                         size: 2.6,
-                        track: 0.3,
+                        track: 0.34,
                         color: y,
                         delay: 0.1,
-                        children: ev.intro,
+                        children: 'You are invited to the',
                       }),
-                      (0, n.jsx)('div', { style: { height: w(2.2) } }),
-                      (0, n.jsx)(H, { text: ev.venue[0], size: 6.4, delay: 0.4, step: 0.05 }),
-                      (0, n.jsx)(H, { text: ev.venue[1], size: 6.4, delay: 0.9, step: 0.05 }),
-                      (0, n.jsx)(B, {
-                        size: 2.4,
-                        track: 0.24,
-                        color: x,
-                        delay: 1.4,
-                        style: { marginTop: w(1.4) },
-                        children: ev.address,
-                      }),
+                      ev.title.map((t, l) =>
+                        (0, n.jsx)(
+                          H,
+                          {
+                            text: t,
+                            size: ev.titleSize,
+                            weight: 400,
+                            track: 0.16,
+                            delay: 0.3 + 0.5 * l,
+                            step: 0.07,
+                            color: ev.theme === 'haldi' ? '#8a4b06' : u,
+                            style: { lineHeight: 1.1 },
+                          },
+                          t,
+                        ),
+                      ),
                       (0, n.jsxs)(O, {
-                        size: 4.8,
-                        delay: 1.7,
+                        size: 4.6,
+                        delay: 1.2,
                         color: u,
-                        style: { marginTop: w(1.8) },
+                        style: { marginTop: w(1.6) },
                         children: [
                           `on ${ev.day}, January ${ev.date}`,
                           (0, n.jsx)('span', {
@@ -2254,29 +2461,38 @@ export default function () {
                           ', 2027',
                         ],
                       }),
+                      ev.time.map((t, l) =>
+                        (0, n.jsx)(
+                          B,
+                          {
+                            size: 2.9,
+                            track: 0.32,
+                            color: x,
+                            delay: 1.4 + 0.15 * l,
+                            style: { marginTop: w(l ? 0 : 0.6) },
+                            children: t,
+                          },
+                          t,
+                        ),
+                      ),
+                      (0, n.jsx)(ah, { delay: 1.7 }),
+                      (0, n.jsx)(H, { text: ev.venue, size: 4.6, delay: 2.1, step: 0.03, track: 0.12 }),
                       (0, n.jsx)(B, {
-                        size: 3,
-                        track: 0.42,
-                        color: x,
-                        delay: 1.9,
-                        style: { marginTop: w(0.6) },
-                        children: `at ${ev.time}`,
+                        size: 2.6,
+                        track: 0.2,
+                        color: u,
+                        delay: 2.5,
+                        style: { marginTop: w(1), lineHeight: 1.7 },
+                        children: ev.address,
                       }),
-                      (0, n.jsx)(ah, { delay: 2.1 }),
-                      ev.map
-                        ? (0, n.jsxs)('a', {
-                            href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.map),
-                            target: '_blank',
-                            rel: 'noopener noreferrer',
-                            className: 'aa-pill aa-r',
-                            style: { ...$(2.7), marginTop: w(1.4) },
-                            children: [(0, n.jsx)(V, { size: w(3.6) }), 'View on map'],
-                          })
-                        : [
-                            (0, n.jsx)(X, { size: 6.8, delay: 2.7, children: 'Two hearts,' }, 'l1'),
-                            (0, n.jsx)(X, { size: 6.8, delay: 3.2, children: 'Two journeys,' }, 'l2'),
-                            (0, n.jsx)(X, { size: 6.8, delay: 3.7, children: 'One homeward song.' }, 'l3'),
-                          ],
+                      (0, n.jsxs)('a', {
+                        href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.map),
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'aa-pill aa-r',
+                        style: { ...$(2.8), marginTop: w(3) },
+                        children: [(0, n.jsx)(V, { size: w(3.6) }), 'View on map'],
+                      }),
                     ],
                   }),
                 },
@@ -2289,8 +2505,8 @@ export default function () {
               flip: 'y',
               label: 'With love',
               children: (0, n.jsxs)(J, {
-                top: 34,
-                bottom: 14,
+                top: 26,
+                bottom: 10,
                 children: [
                   (0, n.jsx)(af, { delay: 0.2 }),
                   (0, n.jsxs)(O, {
@@ -2313,6 +2529,35 @@ export default function () {
                     delay: 3,
                     style: { marginTop: w(1.2) },
                     children: '20 · 01 · 2027',
+                  }),
+                  (0, n.jsx)(G, { w: 10, delay: 3.3, gap: 3 }),
+                  (0, n.jsx)(B, { size: 2.4, track: 0.42, color: y, delay: 3.5, children: 'For enquiries' }),
+                  (0, n.jsx)('div', {
+                    className: 'aa-r',
+                    style: { ...$(3.7), display: 'flex', gap: w(3), marginTop: w(1.6) },
+                    children: CONTACT_NUMBERS.map((a) =>
+                      (0, n.jsxs)(
+                        'a',
+                        {
+                          href: `tel:+91${a}`,
+                          className: 'aa-pill',
+                          style: { padding: `${w(2)} ${w(3.6)}`, fontSize: w(2.9), letterSpacing: '.12em', gap: w(1.4) },
+                          children: [
+                            (0, n.jsx)('svg', {
+                              viewBox: '0 0 24 24',
+                              style: { width: w(3.4), height: w(3.4), flex: 'none' },
+                              'aria-hidden': !0,
+                              children: (0, n.jsx)('path', {
+                                fill: x,
+                                d: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z',
+                              }),
+                            }),
+                            `${a.slice(0, 5)} ${a.slice(5)}`,
+                          ],
+                        },
+                        a,
+                      ),
+                    ),
                   }),
                 ],
               }),
