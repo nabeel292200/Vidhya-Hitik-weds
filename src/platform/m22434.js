@@ -31,7 +31,7 @@ let d = '4e7b2c91-6d3a-4f85-9b1e-2a8c5d7f0e63',
     location:
       'Sir Elly Kadoorie Hall, Shivdas Chapsi Road, Opposite Chaitya Temple, Tarvadi, Mazgaon, Mumbai 400010',
     details:
-      'The wedding of Vidhya Shamji Waghela & Hitik Vishram Rathod. Reception at 10:00 PM at the same venue.',
+      'The wedding of Vidhya & Hitik. Reception at 10:00 PM at the same venue. #TheHiyaWedding',
     uid: `${d}-main@zetron.tech`,
   },
   u = '#3d2950',
@@ -140,21 +140,28 @@ let N = (a) => Math.round(100 * a) / 100,
 .aa-kb::after,.aa-env::after{content:'';position:absolute;inset:0;pointer-events:none;background:#9a74c8;mix-blend-mode:color;opacity:.46}
 .aa-env::after{z-index:7}
 .aa-bg::after{content:'';position:absolute;inset:0;background:#9a74c8;mix-blend-mode:color;opacity:.46}
-.aa-haldi .aa-kb::after,.aa-haldi .aa-bg::after{display:none}
+.aa-haldi .aa-kb::after,.aa-haldi .aa-bg::after{background:#e7739f;opacity:.4}
 .aa-fx{transform:scaleX(-1)}
-/* Haldi theme — turmeric wash, marigold garland, falling marigold petals */
-.aa-turmeric{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,79,.42),rgba(255,176,32,.26) 60%,rgba(240,140,20,.3));mix-blend-mode:multiply}
+/* Haldi theme — pink floral: rose wash, pink flower garland, falling pink petals */
+.aa-rosewash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,rgba(255,214,230,.34),rgba(248,170,204,.22) 60%,rgba(236,120,170,.26));mix-blend-mode:multiply}
 .aa-toran{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 .aa-toran .aa-sw{transform-origin:50% 0;animation:aa-swing 3.6s ease-in-out infinite alternate}
 @keyframes aa-swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .aa-mp{position:absolute;top:-4%;border-radius:50% 50% 50% 0;animation:aa-mfall var(--t) linear var(--dl) infinite;opacity:.9}
 @keyframes aa-mfall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),104vh,0) rotate(var(--rz))}}
-/* Sangeet theme — notes drifting up */
-.aa-notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.aa-note{position:absolute;bottom:-6%;font-family:serif;animation:aa-noteup var(--t) ease-in var(--dl) infinite;opacity:0}
-@keyframes aa-noteup{0%{opacity:0;transform:translate(0,0) rotate(-10deg)}12%{opacity:.85}80%{opacity:.6}100%{opacity:0;transform:translate(var(--dx),-92vh) rotate(14deg)}}
-.aa-page:not(.aa-in) .aa-mp,.aa-page:not(.aa-in) .aa-note,.aa-page:not(.aa-in) .aa-sw{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.aa-mp,.aa-note,.aa-sw{animation:none!important}.aa-note{display:none}}.aa-fy{transform:scaleY(-1)}.aa-fxy{transform:scale(-1,-1)}
+/* Sangeet theme — glittery shine: light sweep, twinkling stars, falling glitter, shimmering title */
+.aa-glit{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aa-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 47%,rgba(255,226,160,.55) 52%,transparent 62%);background-size:300% 100%;animation:aa-sheen 5.5s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes aa-sheen{from{background-position:130% 0}to{background-position:-30% 0}}
+.aa-tw{position:absolute;opacity:0;animation:aa-tw var(--t) ease-in-out var(--dl) infinite;filter:drop-shadow(0 0 3px rgba(255,240,200,.9))}
+@keyframes aa-tw{0%,100%{opacity:0;transform:scale(.25) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.aa-gs{position:absolute;top:-3%;border-radius:50%;animation:aa-gfall var(--t) linear var(--dl) infinite,aa-blink .9s ease-in-out var(--dl) infinite alternate;box-shadow:0 0 4px rgba(255,236,190,.9)}
+@keyframes aa-gfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),104vh,0)}}
+@keyframes aa-blink{from{opacity:.25}to{opacity:1}}
+.aa-glt .aa-ch{background:linear-gradient(100deg,#4b2275 0%,#7b45b3 16%,#a07c45 30%,#fff1c2 38%,#c9a567 46%,#6b3f94 60%,#8d5cc4 74%,#e9cf86 84%,#4b2275 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 .08em rgba(255,236,190,.9)) drop-shadow(0 0 .22em rgba(160,110,220,.45))}
+.aa-in .aa-glt .aa-ch{animation:aa-char .95s cubic-bezier(.2,.7,.2,1) var(--d,0s) both,aa-foilsh 3.6s linear infinite}
+.aa-page:not(.aa-in) .aa-mp,.aa-page:not(.aa-in) .aa-sw,.aa-page:not(.aa-in) .aa-tw,.aa-page:not(.aa-in) .aa-gs,.aa-page:not(.aa-in) .aa-sheen{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.aa-mp,.aa-sw,.aa-tw,.aa-gs,.aa-sheen{animation:none!important}.aa-gs{display:none}.aa-tw{opacity:.8}}.aa-fy{transform:scaleY(-1)}.aa-fxy{transform:scale(-1,-1)}
 .aa-copy{position:absolute;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .aa-wash::before{content:'';position:absolute;inset:-5% -9%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(248,241,231,.86),rgba(248,241,231,.6) 62%,rgba(248,241,231,0))}
 
@@ -355,9 +362,11 @@ function H({
   weight: o = 500,
   caps: l = !0,
   style: c,
+  cls: cl,
 }) {
   return (0, n.jsx)('p', {
     'aria-label': a,
+    className: cl,
     style: {
       fontFamily: j,
       fontWeight: o,
@@ -618,7 +627,7 @@ function J({ top: a, bottom: e, w: t = 84, wash: i, start: r, children: s }) {
     children: s,
   })
 }
-function Q() {
+function Q({ shloka: sl = !0 }) {
   return (0, n.jsxs)(n.Fragment, {
     children: [
       (0, n.jsx)('div', {
@@ -643,7 +652,7 @@ function Q() {
         },
         children: 'ॐ',
       }),
-      (0, n.jsx)('p', {
+      sl && (0, n.jsx)('p', {
         className: 'aa-foiltext',
         lang: 'sa',
         style: {
@@ -1914,14 +1923,19 @@ function af({ delay: a }) {
     ],
   })
 }
-function mf({ x: a, y: e, r: t = 5 }) {
+function mf({ x: a, y: e, r: t = 5, k: c = 0 }) {
+  let o = ['#f48fb8', '#ec6fa4', '#f7a8c8'][c % 3],
+    i = ['#e2558f', '#c93f7c', '#ec6fa4'][c % 3]
   return (0, n.jsxs)('g', {
-    transform: `translate(${a} ${e})`,
+    transform: `translate(${a} ${e}) rotate(${(c * 37) % 72})`,
     children: [
-      (0, n.jsx)('circle', { r: t, fill: '#f08a12' }),
-      (0, n.jsx)('circle', { r: t, fill: 'none', stroke: '#ffb627', strokeWidth: t * 0.5, strokeDasharray: `${t * 0.45} ${t * 0.3}` }),
-      (0, n.jsx)('circle', { r: t * 0.62, fill: '#ffc43d' }),
-      (0, n.jsx)('circle', { r: t * 0.25, fill: '#d9640b' }),
+      [0, 72, 144, 216, 288].map((r) =>
+        (0, n.jsx)('ellipse', { cx: 0, cy: -t * 0.5, rx: t * 0.5, ry: t * 0.62, fill: o, transform: `rotate(${r})` }, r),
+      ),
+      [36, 108, 180, 252, 324].map((r) =>
+        (0, n.jsx)('ellipse', { cx: 0, cy: -t * 0.32, rx: t * 0.3, ry: t * 0.4, fill: i, transform: `rotate(${r})` }, r),
+      ),
+      (0, n.jsx)('circle', { r: t * 0.22, fill: '#ffd86b' }),
     ],
   })
 }
@@ -1934,7 +1948,7 @@ let mz = (() => {
     dl: N(-(14 * a())),
     dx: Math.round((a() - 0.5) * 90),
     rz: Math.round(200 + 300 * a()),
-    c: ['#ffb627', '#f08a12', '#ffd23f', '#e8730c'][Math.floor(4 * a())],
+    c: ['#f7a1c4', '#ec6fa4', '#ffc2d9', '#d94f8c'][Math.floor(4 * a())],
   }))
 })()
 function hz() {
@@ -1954,7 +1968,7 @@ function hz() {
   })
   return (0, n.jsxs)(n.Fragment, {
     children: [
-      (0, n.jsx)('div', { className: 'aa-turmeric' }),
+      (0, n.jsx)('div', { className: 'aa-rosewash' }),
       (0, n.jsxs)('svg', {
         className: 'aa-toran',
         viewBox: '0 0 100 44',
@@ -1962,7 +1976,7 @@ function hz() {
         children: [
           (0, n.jsx)('path', {
             d: 'M0 2Q12.5 34 25 2Q37.5 34 50 2Q62.5 34 75 2Q87.5 34 100 2',
-            stroke: '#7a5a1e',
+            stroke: '#9b5a78',
             strokeWidth: '.3',
             fill: 'none',
           }),
@@ -1979,7 +1993,7 @@ function hz() {
                       ry: '2.2',
                       fill: '#5f8a3a',
                     }),
-                  (0, n.jsx)(mf, { x: a.x, y: a.y, r: 1.9 }),
+                  (0, n.jsx)(mf, { x: a.x, y: a.y, r: 1.9, k: e }),
                 ],
               },
               e,
@@ -1993,7 +2007,7 @@ function hz() {
                 style: { animationDelay: `${-0.7 * i}s`, transformBox: 'view-box', transformOrigin: `${x}px 0px` },
                 children: hang
                   .filter((a) => a.i === i)
-                  .map((a, e) => (0, n.jsx)(mf, { x: a.x, y: a.y, r: 2.2 }, e)),
+                  .map((a, e) => (0, n.jsx)(mf, { x: a.x, y: a.y, r: 2.2, k: e + i }, e)),
               },
               x,
             ),
@@ -2023,41 +2037,76 @@ function hz() {
     ],
   })
 }
-let nz = (() => {
-  let a = z(57)
-  return Array.from({ length: 12 }, (e, t) => ({
-    left: Math.round(4 + 92 * a()),
-    size: N(3.4 + 3.6 * a()),
-    t: N(7 + 6 * a()),
-    dl: N(-(12 * a())),
-    dx: Math.round((a() - 0.5) * 70),
-    g: ['♪', '♫', '♩', '♬'][t % 4],
-    c: t % 3 ? '#7b4bab' : '#b08a4a',
-  }))
-})()
+let gz = (() => {
+    let a = z(57)
+    return Array.from({ length: 26 }, () => ({
+      left: Math.round(3 + 94 * a()),
+      top: Math.round(3 + 92 * a()),
+      size: N(2.6 + 3.4 * a()),
+      t: N(2.2 + 2.2 * a()),
+      dl: N(-(4 * a())),
+      c: ['#e9c46a', '#ffffff', '#b98cf0', '#d4af37'][Math.floor(4 * a())],
+    }))
+  })(),
+  gq = (() => {
+    let a = z(91)
+    return Array.from({ length: 44 }, () => ({
+      left: Math.round(100 * a()),
+      size: N(2.6 + 4 * a()),
+      t: N(9 + 8 * a()),
+      dl: N(-(17 * a())),
+      dx: Math.round((a() - 0.5) * 60),
+      c: ['#f6dc8f', '#ffffff', '#cfa8ff', '#e9c46a', '#b98cf0'][Math.floor(5 * a())],
+    }))
+  })()
 function sz() {
   return (0, n.jsxs)(n.Fragment, {
     children: [
-      (0, n.jsx)('div', {
-        className: 'aa-notes',
-        children: nz.map((a, e) =>
-          (0, n.jsx)(
-            'span',
-            {
-              className: 'aa-note',
-              style: {
-                left: `${a.left}%`,
-                fontSize: w(a.size),
-                color: a.c,
-                '--t': `${a.t}s`,
-                '--dl': `${a.dl}s`,
-                '--dx': `${a.dx}px`,
+      (0, n.jsxs)('div', {
+        className: 'aa-glit',
+        children: [
+          (0, n.jsx)('div', { className: 'aa-sheen' }),
+          gz.map((a, e) =>
+            (0, n.jsx)(
+              'svg',
+              {
+                className: 'aa-tw',
+                viewBox: '0 0 24 24',
+                style: {
+                  left: `${a.left}%`,
+                  top: `${a.top}%`,
+                  width: w(a.size),
+                  height: w(a.size),
+                  '--t': `${a.t}s`,
+                  '--dl': `${a.dl}s`,
+                },
+                children: (0, n.jsx)('path', {
+                  d: 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z',
+                  fill: a.c,
+                }),
               },
-              children: a.g,
-            },
-            e,
+              e,
+            ),
           ),
-        ),
+          gq.map((a, e) =>
+            (0, n.jsx)(
+              'i',
+              {
+                className: 'aa-gs',
+                style: {
+                  left: `${a.left}%`,
+                  width: a.size,
+                  height: a.size,
+                  background: a.c,
+                  '--t': `${a.t}s`,
+                  '--dl': `${a.dl}s`,
+                  '--dx': `${a.dx}px`,
+                },
+              },
+              e,
+            ),
+          ),
+        ],
       }),
       (0, n.jsx)(ae, {}),
     ],
@@ -2205,9 +2254,9 @@ export default function () {
                     children: 'Together with their family',
                   }),
                   (0, n.jsx)('div', { style: { height: w(3) } }),
-                  (0, n.jsx)(H, { text: 'Vidhya Waghela', size: 7.2, delay: 2.5 }),
+                  (0, n.jsx)(H, { text: 'Vidhya', size: 8.6, delay: 2.5 }),
                   (0, n.jsx)(X, { size: 9, delay: 3.2, style: { margin: `${w(0.2)} 0` }, children: 'and' }),
-                  (0, n.jsx)(H, { text: 'Hitik Rathod', size: 7.2, delay: 3.6 }),
+                  (0, n.jsx)(H, { text: 'Hitik', size: 8.6, delay: 3.6 }),
                   (0, n.jsx)('div', { style: { height: w(3.4) } }),
                   (0, n.jsxs)(B, {
                     size: 2.6,
@@ -2268,6 +2317,11 @@ export default function () {
                   }),
                   (0, n.jsx)(ah, { delay: 1.4 }),
                   (0, n.jsx)(X, { size: 10, delay: 2, children: 'Vidhya & Hitik' }),
+                  (0, n.jsx)('p', {
+                    className: 'aa-foiltext aa-r',
+                    style: { ...$(2.5), fontFamily: j, fontWeight: 600, fontSize: w(3.4), letterSpacing: '.14em', margin: `${w(1)} 0 0` },
+                    children: '#TheHiyaWedding',
+                  }),
                 ],
               }),
             }),
@@ -2485,7 +2539,8 @@ export default function () {
                             track: 0.16,
                             delay: 0.3 + 0.5 * l,
                             step: 0.07,
-                            color: ev.theme === 'haldi' ? '#8a4b06' : u,
+                            color: ev.theme === 'haldi' ? '#b0306e' : u,
+                            cls: ev.theme === 'sangeet' ? 'aa-glt' : void 0,
                             style: { lineHeight: 1.1 },
                           },
                           t,
@@ -2602,6 +2657,41 @@ export default function () {
                         a,
                       ),
                     ),
+                  }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-blessings',
+              art: p.card,
+              overlays: (0, n.jsx)(Q, { shloka: !1 }),
+              label: 'Blessings',
+              children: (0, n.jsxs)(J, {
+                top: 22,
+                bottom: 25,
+                children: [
+                  (0, n.jsx)(B, { size: 2.7, track: 0.4, color: x, delay: 0.1, children: 'With the divine blessings of' }),
+                  (0, n.jsx)(G, { w: 16, delay: 0.4, gap: 3 }),
+                  ...['Shree Aai Maa Khodiyar', 'Jay Shree Teja Dada', 'Jay Shiv Shambhoo'].map((t, l) =>
+                    (0, n.jsx)(
+                      H,
+                      {
+                        text: t,
+                        size: 4.4,
+                        delay: 0.8 + 0.6 * l,
+                        step: 0.03,
+                        track: 0.12,
+                        style: { margin: `${w(l ? 1.6 : 0)} 0 0` },
+                      },
+                      t,
+                    ),
+                  ),
+                  (0, n.jsx)(ah, { delay: 2.8 }),
+                  (0, n.jsx)(X, { size: 10, delay: 3.2, children: 'Vidhya & Hitik' }),
+                  (0, n.jsx)('p', {
+                    className: 'aa-foiltext aa-r',
+                    style: { ...$(3.7), fontFamily: j, fontWeight: 600, fontSize: w(3.8), letterSpacing: '.14em', margin: `${w(1.4)} 0 0` },
+                    children: '#TheHiyaWedding',
                   }),
                 ],
               }),
