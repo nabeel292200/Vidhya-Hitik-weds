@@ -2618,37 +2618,6 @@ export default function () {
                 letterSpacing: '.28em',
                 textTransform: 'uppercase',
                 color: x,
-                margin: '0 0 14px',
-                lineHeight: 2.2,
-              },
-              children: [
-                'For enquiries',
-                (0, n.jsx)('br', {}),
-                CONTACT_NUMBERS.map((a, e) =>
-                  (0, n.jsxs)(
-                    s.Fragment,
-                    {
-                      children: [
-                        e ? ' · ' : null,
-                        (0, n.jsx)('a', {
-                          href: `tel:+91${a}`,
-                          style: { letterSpacing: '.16em' },
-                          children: `${a.slice(0, 5)} ${a.slice(5)}`,
-                        }),
-                      ],
-                    },
-                    a,
-                  ),
-                ),
-              ],
-            }),
-            (0, n.jsxs)('p', {
-              style: {
-                fontFamily: j,
-                fontSize: 11,
-                letterSpacing: '.28em',
-                textTransform: 'uppercase',
-                color: x,
                 margin: 0,
               },
               children: [(0, n.jsx)(Credit, {})],
